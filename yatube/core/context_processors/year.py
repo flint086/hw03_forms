@@ -1,6 +1,10 @@
-from django.utils import timezone
+# yatube/core/context_processors
 
+from datetime import datetime
 
 def year(request):
-    """Добавляет переменную с текущим годом."""
-    return {'year': timezone.now().year}
+    # Исправлено .no() на .now()
+    current_year = datetime.now().year 
+    return {
+        'year': current_year
+    }

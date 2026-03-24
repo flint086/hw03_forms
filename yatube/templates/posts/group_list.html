@@ -1,12 +1,23 @@
 {% extends 'base.html' %}
-{% block title %}{{ group.title }}{% endblock %}
-{% block content %}
-  <div class="container py-5">
+
+{% block title %}Записи сообщества {{ group.title }}{% endblock %}
+
+{% block header_title %}
     <h1>{{ group.title }}</h1>
     <p>{{ group.description }}</p>
-    {% for post in page_obj %}
-      {% include 'includes/post.html' with link_author=True %}
-    {% endfor %}
-    {% include 'posts/includes/paginator.html' %}
-  </div>
+{% endblock %}
+
+{% block content %}
+  {% for post in page_obj %}
+    <article>
+      <ul>
+        <li>Автор: {{ post.author.get_full_name }}</li>
+        <li>Дата публикации: {{ post.pub_date|date:"d E Y" }}</li>
+      </ul>
+      <p>{{ post.text }}</p>
+    </article>
+    {% if not forloop.last %}<hr>{% endif %}
+  {% empty %}
+    <p>В этой группе пока нет ни одной записи.</p>
+  {% endfor %}
 {% endblock %}
