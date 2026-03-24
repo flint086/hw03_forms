@@ -1,0 +1,13 @@
+<!-- templates/posts/index.html -->
+<!DOCTYPE html> 
+<html lang="ru">
+  <head>
+  </head>
+  <body>
+    <h1>Главная страница_</h1>
+    <ul>
+        <li><a href="{% url 'posts:group_list' 'cars' %}">Перейти к группе машин</a></li>
+        <li><a href="{% url 'posts:group_list' 'cats' %}">Перейти к группе кошек</a></li>
+    </ul>
+  </body>
+</html> 

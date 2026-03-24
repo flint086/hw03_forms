@@ -1,0 +1,37 @@
+{% load static %} <!-- Эта строка обязательна в самом начале файла -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yatube</title>
+    <!-- Подключаем локальный файл стилей -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <!-- Сразу после него подключаем ВАШИ стили -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">    
+</head>
+<body>
+
+    <div class="card">
+      <h5 class="card-header">Аксентий Поприщин</h5>  
+      <div class="card-body">
+        <h6 class="card-subtitle">43 апреля 2000 года</h6>
+        <p>
+          Сегодняшний день — есть день величайшего торжества!
+          В Испании есть король. Он отыскался. Этот король я.
+          Именно только сегодня об этом узнал я.
+        </p>
+        <a href="" class="btn btn-primary">Читать целиком</a>
+<!-- Служебный класс row ("строка") применяется для объединения блоков-колонок -->
+    </div>
+      <div class="row">
+  <div class="col-12 col-md-6 col-xl-6">Первый товар</div>
+  <div class="col-12 col-md-6 col-xl-6">Второй товар</div>
+  <div class="col-12 col-md-6 col-xl-6">Третий товар</div>
+  <div class="col-12 col-md-6 col-xl-6">Четвертый товар</div>
+      </div> 
+
+    <!-- Подключаем локальный файл скриптов -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

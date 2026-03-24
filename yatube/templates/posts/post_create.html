@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if is_edit %}Редактировать запись{% else %}Новая запись{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 p-5">
+      <div class="card">
+        <div class="card-header">       
+          <!-- Меняем заголовок в зависимости от того, редактируем мы или создаем -->
+          {% if is_edit %}Редактировать запись{% else %}Новая запись{% endif %}             
+        </div>
+        <div class="card-body">        
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% for field in form %}
+              <div class="form-group mb-3">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                  <div class="text-danger small">
+                    {{ field.errors }}
+                  </div>
+                {% endif %}
+                <!-- Подсказка для поля (если есть в моделях) -->
+                {% if field.help_text %}
+                  <small class="form-text text-muted">{{ field.help_text|safe }}</small>
+                {% endif %}
+              </div>
+            {% endfor %}
+
+            <div class="d-flex justify-content-end">
+              <button type="submit" class="btn btn-primary">
+                {% if is_edit %}Сохранить{% else %}Добавить{% endif %}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
