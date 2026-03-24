@@ -61,3 +61,4 @@ class Contact(models.Model):
         super().clean()
         # Принудительно вызываем валидатор для поля text
         validate_not_empty(self.text)
+        
