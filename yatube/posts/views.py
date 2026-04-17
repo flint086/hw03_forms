@@ -7,6 +7,7 @@ from .models import Post, Group
 # Точка перед именем файла означает "ищи в текущей папке"
 from .forms import PostForm
 from django.contrib.auth import get_user_model
+from posts.forms import ContactForm
 
 
 User = get_user_model()
