@@ -97,10 +97,15 @@ class StaticURLTests(TestCase):
             f'/group/{self.group.slug}/' : 'posts/group_list.html',
             f'/profile/{self.user.username}/' : 'posts/profile.html',
             f'/posts/{self.post.id}/' : 'posts/post_detail.html',
-            '/create/' : 'posts/post_create.html',
-            f'/posts/{self.post.id}/edit/' : 'posts/post_create.html',
+            '/create/' : 'posts/create_post.html',
+            f'/posts/{self.post.id}/edit/' : 'posts/create_post.html',
         }
         for url, template in templates_url_names.items():
             with self.subTest(url=url):
                 response = self.author_client.get(url)
                 self.assertTemplateUsed(response, template)
+
+    def test_unexisting_page_returns_404(self):
+        """Запрос к несуществующей странице вернёт ошибку 404."""
+        response = self.guest_client.get(f'/unexisting_page/')
+        self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)  
