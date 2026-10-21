@@ -1,3 +1,4 @@
+# posts/models.py
 from django.db import models
 from django.contrib.auth import get_user_model
 from .validators import validate_not_empty
@@ -14,7 +15,11 @@ class Group(models.Model):
         return self.title
 
 class Post(models.Model):
-    text = models.TextField(validators=[validate_not_empty])
+    text = models.TextField(
+        verbose_name='Текст поста',  # Понятное имя
+        help_text='Введите текст поста',  # Подсказка под полем
+        validators=[validate_not_empty]  # Твоя проверка на пустоту
+    )
     pub_date = models.DateTimeField(
         'Date published',
         auto_now_add=True
@@ -22,7 +27,8 @@ class Post(models.Model):
     author = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
-        related_name='posts'
+        related_name='posts',  # Связь: Автор -> Посты
+        verbose_name='Автор'   # Имя поля в админке
     )
     # Поле связи с группой:
     group = models.ForeignKey(
@@ -61,3 +67,4 @@ class Contact(models.Model):
         super().clean()
         # Принудительно вызываем валидатор для поля text
         validate_not_empty(self.text)
+        

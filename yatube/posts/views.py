@@ -7,6 +7,7 @@ from .models import Post, Group
 # Точка перед именем файла означает "ищи в текущей папке"
 from .forms import PostForm
 from django.contrib.auth import get_user_model
+from posts.forms import ContactForm
 
 
 User = get_user_model()
@@ -97,7 +98,7 @@ def post_create(request):
         post.save() # А теперь сохраняем!
         return redirect('posts:profile', username=request.user.username)
     
-    return render(request, 'posts/post_create.html', {'form': form})
+    return render(request, 'posts/create_post.html', {'form': form})
 
 @login_required
 def post_delete(request, post_id):
@@ -147,4 +148,4 @@ def post_edit(request, post_id):
         'form': form,
         'is_edit': True, # Флаг для шаблона, чтобы менять заголовок
     }
-    return render(request, 'posts/post_create.html', context)
+    return render(request, 'posts/create_post.html', context)
